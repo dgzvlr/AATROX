@@ -1,0 +1,25 @@
+{
+  "ollama": {
+    "host":  "http://localhost:11434",
+    "model": "llama3.2",
+    "temperature": 0.7,
+    "context_length": 4096
+  },
+  "voice": {
+    "lang":           "pt-BR",
+    "wake_word":      "aatrox",
+    "tts_enabled":    true,
+    "tts_rate":       1.0,
+    "tts_pitch":      0.85,
+    "tts_volume":     1.0
+  },
+  "hotkey":    "Control+Space",
+  "safe_dirs": ["C:\\Users", "C:\\Projects", "C:\\Dev"],
+  "confirm_destructive": true,
+  "log_actions": true,
+  "window": {
+    "width":  620,
+    "height": 680,
+    "tray_on_close": true
+  }
+}

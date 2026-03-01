@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+           font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline';"/>
+<title>AATROX</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="drag"></div>
+
+<!-- Window controls -->
+<div id="wctrl">
+  <button class="wbtn min" id="btnMin" title="Minimizar">─</button>
+  <button class="wbtn hid" id="btnHide" title="Ocultar na bandeja">▾</button>
+  <button class="wbtn cls" id="btnClose" title="Fechar">✕</button>
+</div>
+
+<!-- Main canvas -->
+<canvas id="sphere"></canvas>
+
+<!-- HUD -->
+<div id="hud">
+  <!-- Top bar -->
+  <div id="topBar">
+    <div id="nameTag">
+      <span class="name-a">A</span><span class="name-rest">ATROX</span>
+      <span class="tag-status" id="statusDot">● ONLINE</span>
+    </div>
+    <div id="clockEl">00:00:00</div>
+  </div>
+
+  <!-- Side stats left -->
+  <div class="side-panel left" id="sideLeft">
+    <div class="sp-row"><span class="sk">PWR</span><div class="sbar"><div class="sfill" id="sPwr" style="width:80%"></div></div></div>
+    <div class="sp-row"><span class="sk">NET</span><div class="sbar"><div class="sfill" id="sNet" style="width:94%"></div></div></div>
+    <div class="sp-row"><span class="sk">MEM</span><div class="sbar"><div class="sfill" id="sMem" style="width:60%"></div></div></div>
+    <div class="sp-row"><span class="sk">CPU</span><div class="sbar"><div class="sfill" id="sCpu" style="width:35%"></div></div></div>
+  </div>
+
+  <!-- Side stats right -->
+  <div class="side-panel right" id="sideRight">
+    <div class="sp-row r"><span class="sv" id="svUser">USER</span><span class="sk">USR</span></div>
+    <div class="sp-row r"><span class="sv" id="svModel">llama3.2</span><span class="sk">MDL</span></div>
+    <div class="sp-row r"><span class="sv" id="svTemp">36.1°</span><span class="sk">TMP</span></div>
+    <div class="sp-row r"><span class="sv" id="svCtx">0 msg</span><span class="sk">CTX</span></div>
+  </div>
+
+  <!-- Center response area -->
+  <div id="responseArea">
+    <div id="interimText"></div>
+    <div id="responseText"></div>
+  </div>
+
+  <!-- Mic / voice wave -->
+  <div id="voiceBar">
+    <div id="voiceWave" class="hidden">
+      <div class="wv" style="--d:0s"></div><div class="wv" style="--d:.07s"></div>
+      <div class="wv" style="--d:.14s"></div><div class="wv" style="--d:.21s"></div>
+      <div class="wv" style="--d:.14s"></div><div class="wv" style="--d:.07s"></div>
+      <div class="wv" style="--d:0s"></div>
+    </div>
+    <button id="micBtn" title="Ctrl+Space ou clique">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="9" y="2" width="6" height="12" rx="3"/>
+        <path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/>
+        <line x1="8" y1="21" x2="16" y2="21"/>
+      </svg>
+    </button>
+    <div id="ttsWave" class="hidden">
+      <div class="wv speaking" style="--d:.10s"></div><div class="wv speaking" style="--d:.20s"></div>
+      <div class="wv speaking" style="--d:.05s"></div><div class="wv speaking" style="--d:.15s"></div>
+      <div class="wv speaking" style="--d:.25s"></div>
+    </div>
+  </div>
+
+  <!-- Text input -->
+  <div id="inputRow">
+    <input type="text" id="textInput" placeholder="Digite um comando..." autocomplete="off" spellcheck="false"/>
+    <button id="sendBtn">↵</button>
+    <button id="clearBtn" title="Limpar histórico">⌫</button>
+  </div>
+
+  <!-- Terminal log -->
+  <div id="terminal"></div>
+</div>
+
+<script type="module" src="renderer.js"></script>
+</body>
+</html>
